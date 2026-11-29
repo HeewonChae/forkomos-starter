@@ -1,0 +1,34 @@
+# Instructions for AI coding tools
+
+This repository is a browser game published on a static game hosting platform. Keep these rules when you change it.
+
+## How the game is served
+
+- The platform serves the files in the served folder as they are. It does not build, install packages or run a server.
+  If you add a build step, commit the built files and set the served folder to the build output.
+- The served folder must contain `index.html`. Here the served folder is the repository root.
+- The game runs inside an iframe on its own isolated address:
+  - It cannot read the main site's cookies or call the main site's API.
+  - Opening the game address directly sends the player to the game page on the main site.
+  - Pop-ups, form submissions and navigating the top page are blocked. `alert()`, `confirm()` and `prompt()` work.
+  - `localStorage` and IndexedDB work and are kept per game.
+- Calls from the game to outside servers are not blocked. Never put secret keys (admin keys, payment keys) in the code:
+  the repository is public. Use only keys that are meant to be public in a browser.
+- Threads are not supported: no `SharedArrayBuffer`, no multi-threaded engine exports. Export engines in single-threaded mode.
+- Pre-compressed files ending in `.br` or `.gz` are served with the matching `Content-Encoding`;
+  their type comes from the extension before it (`game.wasm.br` is served as WebAssembly).
+
+## Limits
+
+These are the defaults when this template was written. The platform's docs (Project setup page) have the current values.
+
+- Served folder: at most 100 MB and 500 files per version.
+- Repository download: at most 200 MB compressed and 500 MB extracted. Keep large source assets out of the branch you deploy.
+- A single file must be under 100 MB (GitHub does not accept larger files without Git LFS, and the platform does not support LFS).
+- Storage per creator: 1024 MB across all playable versions.
+- Only the latest 3 versions of a game stay playable. Older versions are archived.
+
+## Recipe
+
+Record the prompts you use in `RECIPE.md` as you work: what you asked for, and which tool and model you used.
+The creator pastes it into the recipe field when deploying, so others can see how the game was made.
