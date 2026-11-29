@@ -33,4 +33,6 @@ These are the defaults when this template was written. The platform's docs (Proj
 ## Recipe
 
 Record the prompts you use in `RECIPE.md` as you work: what you asked for, and which tool and model you used.
+Add new prompts at the end rather than rewriting earlier ones.
 The creator pastes it into the recipe field when deploying, so others can see how the game was made.
+Each version keeps its own recipe, and the game page can show what changed between versions.

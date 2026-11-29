@@ -11,7 +11,7 @@ It is plain HTML and JavaScript with no build step: `index.html` and `game.js` a
 4. Write how you made it in `RECIPE.md`: the tools, the models and the prompts you used.
 5. Commit and push.
 6. On the platform, open the register page from the header (**Plug it in**, or **Plug** on very narrow screens), paste your repository URL, keep the served folder as `/`, and run the check.
-7. Deploy a version: pick the branch, write one line about what changed, paste `RECIPE.md` into the recipe field, add a cover image, and choose the tags (device, one or two genres, Multiplayer if people play together).
+7. Deploy a version: pick the branch, write one line about what changed, paste `RECIPE.md` into the recipe field, add a cover image, and choose the tags (device, one or two genres, Multiplayer if people play together). When you deploy a later version, the recipe field starts with your last version's recipe; update it if this version's prompts changed.
 
 ## Rules this template already follows
 
