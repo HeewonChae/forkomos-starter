@@ -7,6 +7,8 @@ This repository is a browser game published on a static game hosting platform. K
 - The platform serves the files in the served folder as they are. It does not build, install packages or run a server.
   If you add a build step, commit the built files and set the served folder to the build output.
 - The served folder must contain `index.html`. Here the served folder is the repository root.
+- Load the game's files with relative paths such as `assets/hero.png` (`/assets/hero.png` also works). Do not load them with a full URL: each version has its own address, and files are served only to the game at that address. Other websites, other games, and older versions loading the latest version's address are refused.
+- Do not re-download the same files in a loop. A game that requests its files thousands of times a minute is refused for up to a minute.
 - The game runs inside an iframe on its own isolated address:
   - It cannot read the main site's cookies or call the main site's API.
   - Opening the game address directly sends the player to the game page on the main site.
