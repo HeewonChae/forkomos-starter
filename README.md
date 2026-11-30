@@ -16,7 +16,7 @@ It is plain HTML and JavaScript with no build step: `game/index.html` and `game/
 3. Change the game in `game/`. If you use an AI coding tool, it reads `CLAUDE.md` or `AGENTS.md` in this folder.
 4. Write how you made it in `RECIPE.md`: the tools, the models and the prompts you used. Put a cover image, and a short preview video if you like, in `media/`.
 5. Commit and push.
-6. On the platform, open the register page from the header (**Plug it in** in the header; on a phone, it is in the menu), paste your repository URL, set the served folder to `/game`, and press **Run diagnostics**. When the check passes, tick the box that confirms you have the right to publish the code and assets under the license, then press **Power on** to register.
+6. On the platform, open the register page from the header (**Plug it in** in the header; on a phone, it is in the menu) and pick your repository from the list. The page finds `game/` as the served folder and runs the diagnostics. If your repository is not listed (for example, an organization repository), click **Not listed? Enter a URL**. When the check passes, tick the box that confirms you have the right to publish the code and assets under the license, then press **Power on** to register.
 7. Deploy a version: pick the branch, write one line about what changed, check the recipe field (every deploy fills it with `RECIPE.md` once you have changed the file), add a cover image (**From repository** lists the files in `media/` first), and choose the tags (device, one or two genres, Multiplayer if people play together). Update `RECIPE.md` when your prompts change; **Use last version's recipe** next to the field switches back to your last version's recipe.
 
 ## Rules this template already follows
