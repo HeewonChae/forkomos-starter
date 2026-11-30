@@ -1,6 +1,6 @@
 # Recipe
 
-How this game was made. Paste this into the recipe field when you deploy. Each version keeps its own recipe, so update it when your prompts change.
+How this game was made. Every deploy fills the recipe field with this file, so update it when your prompts change.
 
 ## Tools and models
 
