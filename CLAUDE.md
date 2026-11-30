@@ -35,5 +35,5 @@ These are the defaults when this template was written. The platform's docs (Proj
 
 Record the prompts you use in `RECIPE.md` as you work: what you asked for, and which tool and model you used.
 Add new prompts at the end rather than rewriting earlier ones.
-Each deploy fills the recipe field with it, so others can see how the game was made.
+A deploy fills the recipe field with it when it has changed since the last deploy, so others can see how the game was made.
 Each version keeps its own recipe, and the game page can show what changed between versions.

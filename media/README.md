@@ -5,6 +5,6 @@ Put your game's cover image here, and a short preview video if you like.
 - Cover image: JPEG, PNG or WebP.
 - Preview video: MP4 or WebM. It plays muted on your game's card, so put the best moment first.
 
-On the platform's deploy page, **From repository** lists the files in this folder first, so you don't have to upload them from your computer.
+Your first deploy uses the files directly in this folder (not in subfolders): the first image and the first video by name become your cover and preview. Any file name works. Later deploys pick a file only when it has changed since your last deploy; otherwise the current cover and preview stay. You can always pick another file on the deploy page. Commit these files normally, not with Git LFS.
 
 This folder is outside the served folder (`game/`), so its files are not deployed with the game and don't count toward its size. Images and sounds the game itself uses go in `game/`, not here.

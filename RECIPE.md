@@ -1,6 +1,6 @@
 # Recipe
 
-How this game was made. Every deploy fills the recipe field with this file, so update it when your prompts change.
+How this game was made. A deploy fills the recipe field with this file when it has changed since your last deploy, so update it when your prompts change.
 
 ## Tools and models
 
