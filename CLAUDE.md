@@ -4,10 +4,12 @@ This repository is a browser game published on a static game hosting platform. K
 
 ## How the game is served
 
-- The platform serves the files in the served folder as they are. It does not build, install packages or run a server.
+- The platform serves the files in the served folder without changing them. It does not build, install packages or run a server.
+- Only file types a browser game uses are published. Programs, installers, scripts and archives (`.exe`, `.msi`, `.bat`, `.sh`, `.py`, `.jar`, `.zip`, `.7z` …) and files whose names start with a dot are skipped, so the game must not load them. Files without an extension (`LICENSE`) are published. The full list is in the platform's docs, Project setup → File types.
+- An `<iframe>` inside the game can open the game's own HTML pages only. Show images and videos with `<img>` and `<video>`, not by opening them in a frame.
   If you add a build step, commit the built files and set the served folder to the build output.
 - The served folder must contain `index.html`. Here the served folder is `game/`.
-- Everything in `game/` is deployed and counts toward the limits below. Keep only files the game loads at run time there, and delete assets the game no longer uses. Source art, screenshots, notes and tools go outside `game/`; the cover image and preview video for the game's page go in `media/`.
+- Every published file in `game/` counts toward the limits below. Keep only files the game loads at run time there, and delete assets the game no longer uses. Source art, screenshots, notes and tools go outside `game/`; the cover image and preview video for the game's page go in `media/`.
 - Load the game's files with relative paths such as `assets/hero.png` (`/assets/hero.png` also works). Do not load them with a full URL: each version has its own address, and files are served only to the game at that address. Other websites, other games, and older versions loading the latest version's address are refused.
 - Do not re-download the same files in a loop. A game that requests its files thousands of times a minute is refused for up to a minute.
 - The game runs inside an iframe on its own isolated address:
@@ -19,7 +21,7 @@ This repository is a browser game published on a static game hosting platform. K
   the repository is public. Use only keys that are meant to be public in a browser.
 - Threads are not supported: no `SharedArrayBuffer`, no multi-threaded engine exports. Export engines in single-threaded mode.
 - Pre-compressed files ending in `.br` or `.gz` are served with the matching `Content-Encoding`;
-  their type comes from the extension before it (`game.wasm.br` is served as WebAssembly).
+  their type comes from the extension before it (`game.wasm.br` is served as WebAssembly). A `.br`/`.gz` file is published only when the type before it is on the list.
 
 ## Limits
 

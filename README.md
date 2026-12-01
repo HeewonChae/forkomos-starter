@@ -23,6 +23,7 @@ It is plain HTML and JavaScript with no build step: `game/index.html` and `game/
 
 - The served folder (here, `game/`) has `index.html`, and holds only what the game loads.
 - Everything is static files. Nothing runs on a server.
+- Only file types a browser game uses are published (the list is under **Project setup → File types** in the platform's docs). Other files in `game/`, such as programs, scripts and archives (`.exe`, `.sh`, `.py`, `.zip`) and names starting with a dot, are skipped, and the deploy result names a few of them.
 - It uses no threads, so it works in the platform's player.
 
 The limits (size, file count, versions kept playable) are on the **Project setup** page of the platform's docs.
