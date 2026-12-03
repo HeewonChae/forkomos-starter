@@ -3,7 +3,7 @@
 Put your game's cover image here, and a short preview video if you like.
 
 - Cover image: JPEG, PNG or WebP. Cards show it at 16:9 and crop the middle, so a 16:9 image (for example 1280×720) fits best.
-- Preview video: MP4 or WebM. It plays muted on your game's card, so put the best moment first.
+- Preview video: MP4 or WebM. H.264 MP4 plays in most browsers. It plays muted on your game's card, so put the best moment first.
 
 Your first deploy uses the files directly in this folder (not in subfolders): the first image and the first video by name become your cover and preview. Any file name works. Later deploys pick a file only when it has changed since your last deploy; otherwise the current cover and preview stay. You can always pick another file on the deploy page. Commit these files normally, not with Git LFS.
 
