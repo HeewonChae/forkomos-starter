@@ -11,7 +11,7 @@ It is plain HTML and JavaScript with no build step: `game/index.html` and `game/
 
 ## From this template to a published game
 
-1. Click **Use this template** on GitHub to make your own copy. Keep the new repository **public**, and write a short description in its **About** box (the gear icon next to About on the repository page). The platform uses it as your game's description when you register; you can change it later on the game page.
+1. Click **Use this template** on GitHub to make your own copy. Keep the new repository **public**, and write a short description in its **About** box (the gear icon next to About on the repository page). The platform uses it as your game's description when you register; you can change it later on the game page. Keep it public after you register too: if it is deleted or made private, the game keeps running, but no one can fork it and you can't deploy new versions until it is public again.
 2. `LICENSE` is CC0 1.0: the template is in the public domain, so you can use it in any way without credit. Keep it, or replace it with another license from the allowed list for your own game (see the Licenses page of the platform's docs).
 3. Change the game in `game/`. If you use an AI coding tool, it reads `CLAUDE.md` or `AGENTS.md` in this folder.
 4. Write how you made it in `RECIPE.md`: the tools, the models and the prompts you used. Put a cover image, and a short preview video if you like, in `media/`: deploys use them when they change.
