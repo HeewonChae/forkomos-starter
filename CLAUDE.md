@@ -15,6 +15,8 @@ A browser game that its owner publishes on Forkomos, a platform that hosts stati
 | `README.md` | The template's README. Replace it with one for this game, and delete `.github/forkomos.png` |
 | `media/README.md` | Notes about the folder. It can stay or go: files that are not images or videos are ignored |
 
+The platform's docs for creators: [Project setup](http://heeon-macbookair.tail19d071.ts.net:3100/docs/project-setup), [Publishing](http://heeon-macbookair.tail19d071.ts.net:3100/docs/publishing), [Licenses](http://heeon-macbookair.tail19d071.ts.net:3100/docs/licenses), [Forking](http://heeon-macbookair.tail19d071.ts.net:3100/docs/forking). This file repeats what a game must follow; when the two differ, the docs are right.
+
 ## How to work here
 
 1. Before you write code, read the standards below and check that the plan fits them.
@@ -29,7 +31,7 @@ A browser game that its owner publishes on Forkomos, a platform that hosts stati
 - Static files only. The platform does not build, install packages or run a server. If the game needs a build step, commit the built files and tell the owner to set the served folder to the build output.
 - `game/` must contain `index.html`.
 - Load the game's own files with relative paths such as `assets/hero.png`. Do not load them with a full URL: every version has its own address, and files are served only to the game at that address.
-- Only file types a browser game uses are published. Programs, installers, scripts and archives (`.exe`, `.msi`, `.bat`, `.sh`, `.py`, `.jar`, `.zip`, `.7z` …) and names starting with a dot are skipped, so the game must not load them. The full list is in the platform's docs, Project setup → File types.
+- Only file types a browser game uses are published. Programs, installers, scripts and archives (`.exe`, `.msi`, `.bat`, `.sh`, `.py`, `.jar`, `.zip`, `.7z` …) and names starting with a dot are skipped, so the game must not load them. The full list is in the platform's docs, [Project setup → File types](http://heeon-macbookair.tail19d071.ts.net:3100/docs/project-setup).
 - Pre-compressed files ending in `.br` or `.gz` are served with the matching `Content-Encoding`; their type comes from the extension before it (`game.wasm.br` is WebAssembly).
 - Keep only run-time files in `game/`. Source art, notes and tools go outside it. Delete assets the game no longer uses: every published file counts toward the limits.
 - Give `index.html` an icon (`<link rel="icon">` pointing at a file in `game/` or a `data:` URI). Without one the browser asks for a `favicon.ico` that is not there and logs an error.
@@ -60,7 +62,7 @@ A browser game that its owner publishes on Forkomos, a platform that hosts stati
 
 ### Limits
 
-These were the defaults when this template was written. The platform's docs (Project setup) have the current values.
+These were the defaults when this template was written. The platform's docs ([Project setup](http://heeon-macbookair.tail19d071.ts.net:3100/docs/project-setup)) have the current values.
 
 | What | Limit |
 |---|---|
@@ -103,7 +105,7 @@ Tags, chosen by the owner on the deploy page:
 
 ## License
 
-The template's `LICENSE` is CC0 1.0, which the platform accepts: it can stay, and it puts the game in the public domain. If the owner wants another license, it must be one of these: MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, BSL-1.0, CC0-1.0, EPL-2.0, GPL-2.0, GPL-3.0, AGPL-3.0, LGPL-2.1, MPL-2.0, Unlicense, CC-BY-4.0, CC-BY-SA-4.0. The Licenses page of the platform's docs has the current list. The owner must have the right to publish every asset under that license, so do not add art, sound or fonts whose license you cannot name.
+The template's `LICENSE` is CC0 1.0, which the platform accepts: it can stay, and it puts the game in the public domain. If the owner wants another license, it must be one of these: MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, BSL-1.0, CC0-1.0, EPL-2.0, GPL-2.0, GPL-3.0, AGPL-3.0, LGPL-2.1, MPL-2.0, Unlicense, CC-BY-4.0, CC-BY-SA-4.0. The [Licenses page](http://heeon-macbookair.tail19d071.ts.net:3100/docs/licenses) of the platform's docs has the current list. The owner must have the right to publish every asset under that license, so do not add art, sound or fonts whose license you cannot name.
 
 ## Recipe
 
