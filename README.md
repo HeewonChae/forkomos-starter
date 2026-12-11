@@ -1,5 +1,5 @@
 <p align="center">
-  <img src=".github/forkomos.png" alt="Forkomos: Prompt it. Play it. Fork it." width="720" />
+  <a href="http://heeon-macbookair.tail19d071.ts.net:3100/"><img src=".github/forkomos.png" alt="Forkomos: Prompt it. Play it. Fork it." width="720" /></a>
 </p>
 
 <h1 align="center">Forkomos starter template</h1>
@@ -9,7 +9,8 @@
   <a href="#what-forkomos-is">About Forkomos</a> ·
   <a href="#what-is-in-this-repository">Folders</a> ·
   <a href="#from-this-template-to-a-published-game">Publish a game</a> ·
-  <a href="#documentation">Docs</a>
+  <a href="#documentation">Docs</a> ·
+  <a href="http://heeon-macbookair.tail19d071.ts.net:3100/">Open Forkomos</a>
 </p>
 
 ## What Forkomos is
@@ -48,13 +49,13 @@ Keep the repository public after you register. If it is deleted or made private,
 
 ## Documentation
 
-The creator docs on Forkomos (**Docs** in the footer) have the full rules and the current limits.
+The [creator docs on Forkomos](http://heeon-macbookair.tail19d071.ts.net:3100/docs) have the full rules and the current limits.
 
 | Page | What it covers |
 |---|---|
-| Project setup | The public repository, the served folder, file types, limits, engine games, multiplayer |
-| Publishing | Registering, deploying, the cover and preview, the recipe, prompts for your AI tool, versions, common errors |
-| Licenses | Accepted licenses, choosing one, your rights to the code and assets |
-| Forking | From a fork to your own game, credit, keeping the license |
+| [Project setup](http://heeon-macbookair.tail19d071.ts.net:3100/docs/project-setup) | The public repository, the served folder, file types, limits, engine games, multiplayer |
+| [Publishing](http://heeon-macbookair.tail19d071.ts.net:3100/docs/publishing) | Registering, deploying, the cover and preview, the recipe, prompts for your AI tool, versions, common errors |
+| [Licenses](http://heeon-macbookair.tail19d071.ts.net:3100/docs/licenses) | Accepted licenses, choosing one, your rights to the code and assets |
+| [Forking](http://heeon-macbookair.tail19d071.ts.net:3100/docs/forking) | From a fork to your own game, credit, keeping the license |
 
 Limits can change. The docs always have the current values.
