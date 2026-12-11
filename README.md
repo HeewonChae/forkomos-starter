@@ -38,10 +38,12 @@ An empty starting point for a game you publish on Forkomos. It holds only the fi
 
 ## From this template to a published game
 
-1. **Copy it.** Click **Use this template** on GitHub. Keep the new repository public, and write a short description in its **About** box: it becomes your game's description.
+New to GitHub? Start with [GitHub account and tools](http://heeon-macbookair.tail19d071.ts.net:3100/docs/project-setup/github-and-tools).
+
+1. **Copy it.** Click **Use this template** on GitHub, then **Create a new repository**, and [download it to your computer](http://heeon-macbookair.tail19d071.ts.net:3100/docs/project-setup/your-repository). Keep the new repository public, and write a short description in its **About** box: it becomes your game's description.
 2. **Build the game** in `game/`. If you use an AI coding tool, it reads the instruction file in this folder and follows the platform's rules.
 3. **Prepare the page.** Put a cover image (and a short preview video if you like) in `media/`, and write `RECIPE.md`.
-4. **Push** to GitHub.
+4. **Push** to GitHub ([Commit and push your changes](http://heeon-macbookair.tail19d071.ts.net:3100/docs/project-setup/commit-and-push)).
 5. **Register.** On Forkomos, open **Plug in a game** from the header menu and pick your repository. When the check passes, confirm your rights to the code and assets and press **Power on**.
 6. **Deploy a version.** Pick the branch, write one line about what changed, check the recipe, the cover and the preview, and choose the tags (device, genres, and a screen orientation for Mobile friendly games).
 
@@ -53,9 +55,11 @@ The [creator docs on Forkomos](http://heeon-macbookair.tail19d071.ts.net:3100/do
 
 | Page | What it covers |
 |---|---|
-| [Project setup](http://heeon-macbookair.tail19d071.ts.net:3100/docs/project-setup) | The public repository, the served folder, file types, limits, engine games, multiplayer |
+| [Project setup](http://heeon-macbookair.tail19d071.ts.net:3100/docs/project-setup) | GitHub account and tools, your own repository, commit and push, the public repository, the served folder, file types, limits, engine games, multiplayer |
 | [Publishing](http://heeon-macbookair.tail19d071.ts.net:3100/docs/publishing) | Registering, deploying, the cover and preview, the recipe, prompts for your AI tool, versions, common errors |
 | [Licenses](http://heeon-macbookair.tail19d071.ts.net:3100/docs/licenses) | Accepted licenses, choosing one, your rights to the code and assets |
 | [Forking](http://heeon-macbookair.tail19d071.ts.net:3100/docs/forking) | From a fork to your own game, credit, keeping the license |
+
+The [AI skills page](http://heeon-macbookair.tail19d071.ts.net:3100/skills) is a hand-picked list of skills and MCP servers for making browser games.
 
 Limits can change. The docs always have the current values.
