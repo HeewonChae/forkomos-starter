@@ -1,30 +1,60 @@
-# Star Catcher (starter template)
+<p align="center">
+  <img src=".github/forkomos.png" alt="Forkomos: Prompt it. Play it. Fork it." width="720" />
+</p>
 
-A tiny browser game you can register and publish as it is, then change into your own game.
-It is plain HTML and JavaScript with no build step: `game/index.html` and `game/game.js` are the whole game.
+<h1 align="center">Forkomos starter template</h1>
 
-## What is where
+<p align="center">
+  An empty starting point for a browser game you publish on Forkomos.<br />
+  <a href="#what-forkomos-is">About Forkomos</a> ·
+  <a href="#what-is-in-this-repository">Folders</a> ·
+  <a href="#from-this-template-to-a-published-game">Publish a game</a> ·
+  <a href="#documentation">Docs</a>
+</p>
 
-- `game/`: the game. Only this folder is deployed, so keep only the files the game loads in it.
-- `media/`: your cover image and preview video. Not deployed with the game.
-- `RECIPE.md`, `LICENSE`, `CLAUDE.md`, `AGENTS.md`: about the game and how it was made. Not deployed with the game.
+## What Forkomos is
+
+Forkomos is a place to publish browser games made with AI tools, play them, and fork them.
+
+- You register a public GitHub repository and deploy a commit as a version of your game.
+- Every version carries a recipe: how the game was made, so others can learn from it.
+- Anyone can fork a game's repository and publish their own version. The site keeps the link back to the original.
+
+## What this template is
+
+An empty starting point for a game you publish on Forkomos. It holds only the files a game needs to be registered: no example game and no build step. Make your own copy with **Use this template**, build your game in `game/`, and publish it.
+
+## What is in this repository
+
+| Path | What it is for | Deployed with the game |
+|---|---|---|
+| `game/` | The game. This is the served folder: the platform publishes its files as they are. It must contain `index.html` | Yes |
+| `media/` | The cover image and the preview video for your game's page | No |
+| `RECIPE.md` | How the game was made, under five headings: the tools you used, the concept, your ideas, the game flow and implementation tips. A deploy fills the recipe field with it once you have written something | No |
+| `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` | The same instructions for AI coding tools (OpenAI Codex and others, Claude, Gemini). They read their file before they work | No |
+| `LICENSE` | CC0 1.0 for this template. Keep it or replace it with a license from the accepted list | No |
+| `.github/forkomos.png` | The picture at the top of this README. Delete it when you write your own README | No |
 
 ## From this template to a published game
 
-1. Click **Use this template** on GitHub to make your own copy. Keep the new repository **public**, and write a short description in its **About** box (the gear icon next to About on the repository page). The platform uses it as your game's description when you register; you can change it later on the game page. Keep it public after you register too: if it is deleted or made private, the game keeps running, but no one can fork it and you can't deploy new versions until it is public again.
-2. `LICENSE` is CC0 1.0: the template is in the public domain, so you can use it in any way without credit. Keep it, or replace it with another license from the allowed list for your own game (see the Licenses page of the platform's docs).
-3. Change the game in `game/`. If you use an AI coding tool, it reads `CLAUDE.md` or `AGENTS.md` in this folder.
-4. Write how you made it in `RECIPE.md`: the tools, the models and the prompts you used. The game's page draws it as Markdown, like a README on GitHub (headings, lists, checklists, tables, code blocks, links). Images show as links, only `http` and `https` links work, and HTML tags show as plain text. Very long recipes, very wide tables, or paragraphs with a great deal of bold or italic show as plain text, so leave blank lines between long runs of lines. Put a cover image, and a short preview video if you like, in `media/`: deploys use them when they change. When someone shares your game's link, the preview shows your cover.
-5. Commit and push.
-6. On the platform, open **Plug in a game** from the header menu (☰) and pick your repository from the list. The page finds `game/` as the served folder and runs the diagnostics. If your repository is not listed (for example, an organization repository), click **Not listed? Enter a URL**. When the check passes, tick the box that confirms you have the right to publish the code and assets under the license, then press **Power on** to register.
-7. Deploy a version: pick the branch, write one line about what changed, check the recipe field (a deploy fills it with `RECIPE.md` when the file has changed since your last deploy), check the cover image and preview video (filled from `media/` on your first deploy and when those files change), and choose the tags (device, one or two genres, Multiplayer if people play together). Update `RECIPE.md` when your prompts change; **Use last version's recipe** next to the field switches back to your last version's recipe. The player on the game's page is 4:3 on wide screens, 9:16 on tall narrow screens and 16:9 on wide phone screens, and it goes fullscreen when someone presses play. Make the game fill its window and handle resizing so it fits any shape. Mobile friendly games also pick a screen orientation (Any, Portrait or Landscape): on a phone, fullscreen play turns to it, and on iPhones the game is drawn turned until the phone is turned. Pick **Mobile friendly** only if the game really plays by touch on a small screen: phones and tablets list only Mobile friendly games by default, and games tagged wrongly can be taken down.
+1. **Copy it.** Click **Use this template** on GitHub. Keep the new repository public, and write a short description in its **About** box: it becomes your game's description.
+2. **Build the game** in `game/`. If you use an AI coding tool, it reads the instruction file in this folder and follows the platform's rules.
+3. **Prepare the page.** Put a cover image (and a short preview video if you like) in `media/`, and write `RECIPE.md`.
+4. **Push** to GitHub.
+5. **Register.** On Forkomos, open **Plug in a game** from the header menu and pick your repository. When the check passes, confirm your rights to the code and assets and press **Power on**.
+6. **Deploy a version.** Pick the branch, write one line about what changed, check the recipe, the cover and the preview, and choose the tags (device, genres, and a screen orientation for Mobile friendly games).
 
-## Rules this template already follows
+Keep the repository public after you register. If it is deleted or made private, the game keeps running, but no one can fork it and you cannot deploy new versions until it is public again.
 
-- The served folder (here, `game/`) has `index.html`, and holds only what the game loads.
-- Everything is static files. Nothing runs on a server.
-- Only file types a browser game uses are published (the list is under **Project setup → File types** in the platform's docs). Other files in `game/`, such as programs, scripts and archives (`.exe`, `.sh`, `.py`, `.zip`) and names starting with a dot, are skipped, and the deploy result names a few of them.
-- It uses no threads, so it works in the platform's player.
+## Documentation
 
-The limits (size, file count, versions kept playable) are on the **Project setup** page of the platform's docs.
-They can change; that page always has the current values.
+The creator docs on Forkomos (**Docs** in the footer) have the full rules and the current limits.
+
+| Page | What it covers |
+|---|---|
+| Project setup | The public repository, the served folder, file types, limits, engine games, multiplayer |
+| Publishing | Registering, deploying, the cover and preview, the recipe, prompts for your AI tool, versions, common errors |
+| Licenses | Accepted licenses, choosing one, your rights to the code and assets |
+| Forking | From a fork to your own game, credit, keeping the license |
+
+Limits can change. The docs always have the current values.
