@@ -17,6 +17,10 @@ This repository is a browser game published on a static game hosting platform. K
   - Opening the game address directly sends the player to the game page on the main site.
   - Pop-ups, form submissions and navigating the top page are blocked. `alert()`, `confirm()` and `prompt()` work.
   - `localStorage` and IndexedDB work and are kept per game.
+- The player has no fixed size. Make the game fill its window and follow `resize`.
+  A Mobile friendly game can ask for a screen orientation (Any, Portrait or Landscape) when it is deployed. On a phone, fullscreen play turns to it.
+  On iPhones the platform draws the game turned instead, so the game gets a landscape-sized window while the phone is held upright.
+  A game that reads the tilt sensors (`deviceorientation`, `devicemotion`) should choose Any: the sensor axes are not turned with the picture.
 - Calls from the game to outside servers are not blocked. Never put secret keys (admin keys, payment keys) in the code:
   the repository is public. Use only keys that are meant to be public in a browser.
 - Threads are not supported: no `SharedArrayBuffer`, no multi-threaded engine exports. Export engines in single-threaded mode.
