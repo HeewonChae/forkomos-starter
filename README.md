@@ -33,7 +33,7 @@ An empty starting point for a game you publish on Forkomos. It holds only the fi
 | `media/` | The cover image and the preview video for your game's page | No |
 | `RECIPE.md` | How the game was made, under five headings: the tools you used, the concept, your ideas, the game flow and implementation tips. A deploy fills the recipe field with it once you have written something | No |
 | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` | The same instructions for AI coding tools (OpenAI Codex and others, Claude, Gemini). They read their file before they work | No |
-| `LICENSE` | CC0 1.0 for this template. Keep it or replace it with a license from the accepted list | No |
+| `LICENSE` | GPL-3.0 for this template: anyone who publishes a changed copy of your game shares its source under the same license. Keep it or replace it with a license from the accepted list | No |
 | `.github/forkomos.png` | The picture at the top of this README. Delete it when you write your own README | No |
 
 ## From this template to a published game
