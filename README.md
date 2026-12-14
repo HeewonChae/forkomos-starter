@@ -47,7 +47,7 @@ New to GitHub? Start with [GitHub account and tools](http://heeon-macbookair.tai
 5. **Register.** On Forkomos, open **Plug in a game** from the header menu and pick your repository. When the check passes, confirm your rights to the code and assets and press **Power on**.
 6. **Deploy a version.** Pick the branch, write one line about what changed, check the recipe, the cover and the preview, and choose the tags (device, genres, and a screen orientation for Mobile friendly games).
 
-Keep the repository public after you register. If it is deleted or made private, the game keeps running, but no one can fork it and you cannot deploy new versions until it is public again. You also need admin access to the repository, both to register it and to deploy each version.
+Keep the repository public after you register. If it is deleted or made private, the game keeps running, but no one can fork it and you cannot deploy new versions until it is public again. You also need admin access to the repository, both to register it and to deploy each version. If someone else's registered repository is transferred to your personal GitHub account, registering it takes over their game with its versions, comments and likes.
 
 ## Documentation
 
