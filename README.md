@@ -60,6 +60,4 @@ The [creator docs on Forkomos](http://heeon-macbookair.tail19d071.ts.net:3100/do
 | [Licenses](http://heeon-macbookair.tail19d071.ts.net:3100/docs/licenses) | Accepted licenses, choosing one, your rights to the code and assets |
 | [Forking](http://heeon-macbookair.tail19d071.ts.net:3100/docs/forking) | From a fork to your own game, credit, keeping the license |
 
-The [AI skills page](http://heeon-macbookair.tail19d071.ts.net:3100/skills) is a hand-picked list of skills and MCP servers for making browser games.
-
 Limits can change. The docs always have the current values.
