@@ -40,11 +40,11 @@ An empty starting point for a game you publish on Forkomos. It holds only the fi
 
 New to GitHub? Start with [GitHub account and tools](http://heeon-macbookair.tail19d071.ts.net:3100/docs/project-setup/github-and-tools).
 
-1. **Copy it.** Click **Use this template** on GitHub, then **Create a new repository**, and [download it to your computer](http://heeon-macbookair.tail19d071.ts.net:3100/docs/project-setup/your-repository). Keep the new repository public, and write a short description in its **About** box: it becomes your game's description.
+1. **Copy it.** Click **Use this template** on GitHub, then **Create a new repository**, and [download it to your computer](http://heeon-macbookair.tail19d071.ts.net:3100/docs/project-setup/your-repository). Keep the new repository public, and write a short description in its **About** box: the register page starts with that text as your game's description.
 2. **Build the game** in `game/`. If you use an AI coding tool, it reads the instruction file in this folder and follows the platform's rules. If you add images, audio or 3D models made with an AI tool, check that the tool's terms (often your plan) let you publish them under your license, including for commercial use, and give any credit it asks for in your README.
 3. **Prepare the page.** Put a cover image (and a short preview video if you like) in `media/`, and write `RECIPE.md`.
 4. **Push** to GitHub ([Commit and push your changes](http://heeon-macbookair.tail19d071.ts.net:3100/docs/project-setup/commit-and-push)).
-5. **Register.** On Forkomos, open **Plug in a game** from the header menu and pick your repository. When the check passes, confirm your rights to the code and assets and press **Power on**.
+5. **Register.** On Forkomos, open **Plug in a game** from the header menu and pick your repository. When the check passes, check the title and description, confirm your rights to the code and assets and press **Power on**.
 6. **Deploy a version.** Pick the branch, write one line about what changed, check the recipe, the cover and the preview, and choose the tags (device, genres, and a screen orientation for Mobile friendly games).
 
 Keep the repository public after you register. If it is deleted or made private, the game keeps running, but no one can fork it and you cannot deploy new versions until it is public again. You also need admin access to the repository, both to register it and to deploy each version. If someone else's registered repository is transferred to your personal GitHub account, registering it takes over their game with its versions, comments and likes.
