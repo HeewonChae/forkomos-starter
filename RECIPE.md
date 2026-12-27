@@ -1,9 +1,7 @@
+## Controls
+
 ## Tools
 
-## Concept
+## Prompt
 
-## Ideas
-
-## Game flow
-
-## Implementation tips
+## Tips

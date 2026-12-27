@@ -18,7 +18,7 @@
 Forkomos is a place to publish browser games made with AI tools, play them, and fork them.
 
 - You register a public GitHub repository and deploy a commit as a version of your game.
-- Every version carries a recipe: how the game was made, so others can learn from it.
+- Every game carries a recipe: how to play it and how to make a game like it.
 - Anyone can fork a game's repository and publish their own version. The site keeps the link back to the original.
 
 ## What this template is
@@ -31,7 +31,7 @@ An empty starting point for a game you publish on Forkomos. It holds only the fi
 |---|---|---|
 | `game/` | The game. This is the served folder: the platform publishes its files as they are. It must contain `index.html` | Yes |
 | `media/` | The cover image and the preview video for your game's page | No |
-| `RECIPE.md` | How the game was made, under five headings: the tools you used, the concept, your ideas, the game flow and implementation tips. A deploy fills the recipe field with it once you have written something | No |
+| `RECIPE.md` | How to play the game and how to make one like it, under four headings: the controls, the tools you used, one prompt and tips. A deploy fills the recipe field with it once you have written something | No |
 | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` | The same instructions for AI coding tools (OpenAI Codex and others, Claude, Gemini). They read their file before they work | No |
 | `LICENSE` | GPL-3.0 for this template: anyone who publishes a changed copy of your game shares its source under the same license. Keep it or replace it with a license from the accepted list | No |
 | `.github/forkomos.png` | The picture at the top of this README. Delete it when you write your own README | No |
