@@ -34,6 +34,7 @@ An empty starting point for a game you publish on Forkomos. It holds only the fi
 | `RECIPE.md` | How to play the game and how to make one like it, under four headings: the controls, the tools you used, one prompt and tips. A deploy fills the recipe field with it once you have written something | No |
 | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` | The same instructions for AI coding tools (OpenAI Codex and others, Claude, Gemini). They read their file before they work | No |
 | `LICENSE` | GPL-3.0 for this template: anyone who publishes a changed copy of your game shares its source under the same license. Keep it or replace it with a license from the accepted list | No |
+| `.gitignore` | Keeps your test copies of the Forkomos scripts out of the repository | No |
 | `.github/forkomos.png` | The picture at the top of this README. Delete it when you write your own README | No |
 
 ## From this template to a published game
@@ -61,3 +62,11 @@ The [creator docs on Forkomos](http://heeon-macbookair.tail19d071.ts.net:3100/do
 | [Forking](http://heeon-macbookair.tail19d071.ts.net:3100/docs/forking) | From a fork to your own game, credit, keeping the license |
 
 Limits can change. The docs always have the current values.
+
+## License
+
+GPL-3.0. See `LICENSE`. When you write your own README, keep this section unless you change the license.
+
+### Additional permission for the Forkomos scripts
+
+As a special exception to this game's license (for GPL-3.0 and AGPL-3.0, an additional permission under section 7), the copyright holders of this game give you permission to combine it with the Forkomos scripts (sdk/v1.js, sdk/v1-rooms.js and newer versions of them) and to share the combined game, without putting the scripts under this game's license or providing their source code. The scripts have their own terms. This game's license still applies to everything else. If you change the game, you may extend this exception to your version, but you don't have to.
