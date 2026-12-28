@@ -147,7 +147,7 @@ The platform's docs for creators: [Project setup](http://heeon-macbookair.tail19
 
 ### Screen and input
 
-- The player has no fixed size. On the game's page it is 4:3 at its narrowest, usually wider on a computer (often close to 2:1), and 16:9 on a phone held sideways. In fullscreen it can have any shape. Make the game fill its window and follow `resize`. Size everything from the window (`innerWidth` and `innerHeight`, or 100% of the page), not from `screen`, and make it work from a phone held upright to a wide desktop window.
+- The player has no fixed size. On the game's page it is 4:3 at its narrowest. On a computer or a phone held sideways it is usually wider, often close to 2:1. In fullscreen it can have any shape. Make the game fill its window and follow `resize`. Size everything from the window (`innerWidth` and `innerHeight`, or 100% of the page), not from `screen`, and make it work from a phone held upright to a wide desktop window.
 - The platform plays the game in fullscreen on both desktop and mobile. Pressing play opens fullscreen, and the player keeps a button to leave it and come back; after leaving, play continues inside the frame on the page.
   - Design for the whole screen first: a desktop monitor (16:9, 16:10 or wider) and a phone screen (tall and narrow upright, long and low on its side). The frame on the page is the smaller case.
   - Entering and leaving fullscreen is a `resize` like any other. Do not pause, restart or reload because of it.
@@ -164,7 +164,7 @@ The platform's docs for creators: [Project setup](http://heeon-macbookair.tail19
   - While playing, touches on the game do not scroll or zoom the page.
 
   Otherwise it is PC only.
-- A Mobile friendly game picks a screen orientation when it is deployed. On a phone, fullscreen play turns to it. On iPhones the platform draws the game turned instead, so the game gets a window of that shape even while the phone is held the other way (landscape-sized while it is upright for Landscape, portrait-sized while it is sideways for Portrait). Make it play well in that shape, and keep it working in other shapes: outside fullscreen the window is 4:3 at its narrowest, usually wider on a computer (often close to 2:1), and 16:9 on a phone held sideways. In fullscreen on a computer or an iPad it can have any shape.
+- A Mobile friendly game picks a screen orientation when it is deployed. On a phone, fullscreen play turns to it. On iPhones the platform draws the game turned instead, so the game gets a window of that shape even while the phone is held the other way (landscape-sized while it is upright for Landscape, portrait-sized while it is sideways for Portrait). Make it play well in that shape, and keep it working in other shapes: outside fullscreen the window is 4:3 at its narrowest, and usually wider (often close to 2:1) on a computer or a phone held sideways. In fullscreen on a computer or an iPad it can have any shape.
 
   | Orientation | What happens on a phone | Choose it when |
   |---|---|---|
