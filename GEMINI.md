@@ -8,10 +8,10 @@ A browser game that its owner publishes on Forkomos, a platform that hosts stati
 
 | Path | Purpose |
 |---|---|
-| `game/` | The served folder. Everything the game loads at run time, and nothing else. Must contain `index.html` |
+| `game/` | The served folder. Everything the game loads at run time and the license texts of its assets, and nothing else. Must contain `index.html` |
 | `media/` | The cover image and preview video for the game's page. Not deployed with the game |
 | `RECIPE.md` | How to play the game and how to make one like it. Published on the game's page |
-| `LICENSE` | The license of the code and assets |
+| `LICENSE` | The license of the code and of every asset without its own license |
 | `README.md` | The template's README. Replace it with one for this game, keep its "License" section, and delete `.github/forkomos.png` |
 | `media/README.md` | Notes about the folder. It can stay or go: files that are not images or videos are ignored |
 
@@ -23,7 +23,7 @@ The platform's docs for creators: [Project setup](http://heeon-macbookair.tail19
 2. Keep the game working after every change. Test it by serving `game/` with any static server (for example `python3 -m http.server` inside `game/`) and opening it in a browser: the platform serves the folder the same way, from its root.
 3. A task that changes the game is not finished until `RECIPE.md` describes the game as it is now. Update it before you report that you are done (see "Recipe").
 4. When the owner asks you to commit and push, write a one-line message that says what changed for players (the first line fills "What changed" on the deploy page). The repository is public: before the first commit, check `git config user.email`, and if it is a personal address, ask the owner whether to use their GitHub noreply address (`NUMBER+NAME@users.noreply.github.com`) instead.
-5. Every time the owner asks you to deploy or publish, check `RECIPE.md` first, even when you did not change it. It must follow the format in "Recipe" and match the controls and rules of the game as it is now. If it does, go on without asking. If it doesn't, show the owner a corrected recipe and wait for their answer: save, commit and push it before the deploy if they agree, or deploy as it is if they prefer that.
+5. Every time the owner asks you to deploy or publish, check `RECIPE.md` first, even when you did not change it. It must follow the format in "Recipe" and match the controls and rules of the game as it is now. If it does, go on without asking about it. If it doesn't, show the owner a corrected recipe and wait for their answer: save, commit and push it before the deploy if they agree, or go on with the recipe as it is if they prefer that.
 6. Before the owner publishes, go through "Before publishing" at the end.
 
 ## Game standards
@@ -35,7 +35,7 @@ The platform's docs for creators: [Project setup](http://heeon-macbookair.tail19
 - Load the game's own files with relative paths such as `assets/hero.png`. Do not load them with a full URL: every version has its own address, and files are served only to the game at that address.
 - Only file types a browser game uses are published. Programs, installers, scripts and archives (`.exe`, `.msi`, `.bat`, `.sh`, `.py`, `.jar`, `.zip`, `.7z` …) and names starting with a dot are skipped, so the game must not load them. The full list is in the platform's docs, [Project setup → File types](http://heeon-macbookair.tail19d071.ts.net:3100/docs/project-setup).
 - Pre-compressed files ending in `.br` or `.gz` are served with the matching `Content-Encoding`; their type comes from the extension before it (`game.wasm.br` is WebAssembly).
-- Keep only run-time files in `game/`. Source art, notes and tools go outside it. Delete assets the game no longer uses: every published file counts toward the limits.
+- Keep only run-time files and the license texts of assets in `game/`. Source art, notes and tools go outside it. Delete assets the game no longer uses: every published file counts toward the limits.
 - Give `index.html` an icon (`<link rel="icon">` pointing at a file in `game/` or a `data:` URI). Without one the browser asks for a `favicon.ico` that is not there and logs an error.
 - Do not request the same files in a loop. A game that asks for its files thousands of times a minute is refused for up to a minute.
 
@@ -52,7 +52,7 @@ The platform's docs for creators: [Project setup](http://heeon-macbookair.tail19
 
 ### Saving progress
 
-- To keep each player's progress on the site, put `<script src="sdk/v1.js"></script>` in `index.html`, the page the game runs in, as a tag before the game's own scripts and without `async` or `defer`, so it is ready when the game starts. Loading it from JavaScript does not count, and a frame the game opens inside itself cannot use it. A version with the tag saves progress: players sign in to play it, and the game's History says "Saves progress".
+- To keep each player's progress on the site, put `<script src="sdk/v1.js"></script>` in `index.html`, the page the game runs in, as a tag before the game's own scripts and without `async` or `defer`, so it is ready when the game starts. Loading it from JavaScript does not count, and a frame the game opens inside itself cannot use it. A version with the tag saves progress: players sign in to play it, and its line in the game's Versions tab says "Saves progress".
 - Write the tag as it is, with no site address and no `/` in front: the site serves the file to the game. In a page inside a subfolder, write `../sdk/v1.js`.
 - Load once when the game starts, inside an async function (top-level `await` only works in modules), and only when the script loaded:
 
@@ -80,7 +80,7 @@ The platform's docs for creators: [Project setup](http://heeon-macbookair.tail19
 ### Leaderboards
 
 - To keep each player's best score on the site, add the attributes to the same script tag as in "Saving progress": `<script src="sdk/v1.js" data-leaderboard="high" data-leaderboard-periods="day week" data-leaderboard-min="0"></script>`.
-  - `data-leaderboard` is `high` (the larger score is on top) or `low`. If you know the score's range, add `data-leaderboard-min` and `-max`. From that version on, the game's History says "Leaderboard".
+  - `data-leaderboard` is `high` (the larger score is on top) or `low`. If you know the score's range, add `data-leaderboard-min` and `-max`. From that version on, its line in the game's Versions tab says "Leaderboard".
   - `data-leaderboard-periods` lists the boards to keep, separated by spaces: `day` (today), `week` (this week), `month` (this month). Without it the game has `month`. There is no all-time board.
   - A board empties when its period ends, and past results are not kept. Periods change at midnight UTC: a week starts on Monday and a month on the 1st.
   - Put the same attributes on the tag in every HTML file of the game: the site reads one of them. Write ranges with `-` and digits only (no `+`, decimal point or comma), and periods with spaces only (no commas). Do not add `type="module"` to the tag or character references (`&#…;`) to the values.
@@ -112,34 +112,38 @@ The platform's docs for creators: [Project setup](http://heeon-macbookair.tail19
 - Keep the game playing on `{ posted: false, reason }` and `{ ok: false, reason }`. The reason is `signed_out`, `suspended`, `invalid`, `out_of_range`, `busy`, `rate_limited`, `removed`, `blocked`, `unavailable` or `off`.
 - Scores come from the player's browser and are not checked. Do not give rewards for ranks.
 - Remove cheated scores on the game's page: open ⋯ on the line and choose Remove.
-- When you deploy a version that changes how scores are counted or which way they rank, clear the board on the game's page with Clear leaderboard.
+- After a version that changes how scores are counted or which way they rank is deployed, ask the owner to clear the board on the game's page with Clear leaderboard.
 - Use the player's login only to draw the board, not to track them or send it elsewhere.
 - In a test on the owner's computer, the same calls keep the best score of each period in this browser and answer with it among sample lines (`sample-1` …). Periods follow the device's clock. Answers about signing in, limits and removed scores come only from the site.
 
 ### Multiplayer rooms
 
-- For online play with other people, add `data-rooms="8"` (the most players in one room, 2–16) to the same `v1.js` script tag as saves. A fast-moving game also adds `data-rooms-tick="10"` (5 when left out). From that version on, History shows Multiplayer and players must sign in to play.
+- For online play with other people, add `data-rooms="8"` (the most players in one room, 2–16) to the same `v1.js` script tag as saves. A fast-moving game also adds `data-rooms-tick="10"` (5 when left out). From that version on, its line in the game's Versions tab says "Multiplayer" and players must sign in to play.
+- Before you design the game, read "Multiplayer games" in the platform's Project setup docs (with the Forkomos tools, `get_doc` with page `project-setup` and topic `multiplayer`). It has examples and what this list leaves out: sending bigger data, tick numbers, secret roles and every `reason`.
 - Do not add `type="module"` to the tag: rooms are then `unavailable`, even on the site.
 - Check that `window.forkomos?.rooms` exists before calling it, and keep the game playable alone when it does not.
 - On start, `await forkomos.rooms.invited()`. If it gives a code, the player came from an invite link: `join(code)` right away.
-- Playing with friends: `create()` a room and show `room.link` or let the player copy it. A room from `create()` is private: it is never matched or listed.
-- Playing with anyone: `match()`. When no room fits, a room is opened and the player waits alone, so draw a "waiting" screen.
-- For your own lobby, `forkomos.rooms.list({ mode })` gives a page of public rooms (`code`, `players`, `capacity`, `host`); join the chosen row with its `code`. Full rooms are listed too; locked rooms are not. Pass `next` as `cursor` for the next page; a page that comes back empty is the end. A repeat within 10 seconds gets the same answer, so if the room filled or closed meanwhile, `join` fails: read the list again.
+- Playing with friends: `create()` a room and show `room.link` or let the player copy it. A room from `create()` is private (never matched or listed) unless you pass `public: true`.
+- Playing with anyone: `match()`. When no room fits, a room is opened and the player waits alone, so draw a "waiting" screen. For a button that opens a new room anyone can join, call `create({ public: true })` instead: `match()` puts the player in a room that has a free seat.
+- `create` and `match` take `{ players, mode }`: the room's size (2 up to `data-rooms`, which is the default) and your own word for a map or a difficulty, such as `hard` (lowercase letters, digits, `_` and `-`, up to 32). `match` joins only rooms with the same mode, but of any size.
+- To let players pick a room, draw a lobby from `forkomos.rooms.list({ mode: "*" })`. It gives a page of the public rooms of every mode (`code`, `mode`, `players`, `capacity`, `host`); join the chosen row with its `code`. Full rooms are listed too; locked rooms are not. Pass `next` as `cursor` for the next page; on the last page `next` is `null`. A repeat within 10 seconds gets the same answer, so if the room filled or closed meanwhile, `join` fails: read the list again.
 - Add handlers with `room.on` right after the open call answers, with no `await` in between, or early notices are missed. A page is in one room at a time; `room.leave()` before opening another.
-- Values that keep changing (position, direction, keys held) go with `room.set(key, value)` (keys 0–7). Only the last value counts and it goes once per tick. Every player, the sender included, gets `state`; skip your own seat (`seat === room.me`).
-- Things that happen once (a button, an answer, a shot) go with `room.send(value)`, or `room.send(value, seat)` for one player. Events reach everyone in the same order, and an event to everyone also comes back to the sender (one sent to a single seat does not). Decide "who was first" by that order, never by the player's own clock.
-- Keep states small. All of one player's keys together get 512 bytes divided by `data-rooms`, and each key takes 3 bytes on top of its value (with 16 players that is 32 bytes, so one key holds up to 29). Use arrays (`[x, y, dir]`) instead of objects and whole numbers instead of decimals; for less, send a `Uint8Array`.
-- An event or a shared value is at most 128 bytes. Each player sends at most 32 events a second divided by `data-rooms`, 10 at once; `setShared`, `lock` and `kick` count as events. This room's numbers are in `room.limits`.
+- Values that keep changing (position, direction, keys held) go with `room.set(key, value)` (keys 0–7). Only the last value counts and it goes at most once per tick. Every player, the sender included, gets `state`; skip your own seat (`seat === room.me`).
+- Things that happen once (a button, an answer, a shot) go with `room.send(value)`, or `room.send(value, seat)` for one player. Events reach everyone in the same order, and an event to everyone also comes back to the sender (one sent to a single seat does not). Decide "who was first" by that order, never by the player's own clock. An event to a seat that is empty or `away` is dropped, and `send` still answers `{ sent: true }`.
+- Keep states small. All of one player's keys together get 512 bytes divided by the room's size, and each key takes 3 bytes on top of its value (in a room for 16 that is 32 bytes, so one key holds up to 29). Use arrays (`[x, y, dir]`) instead of objects and whole numbers instead of decimals; for less, send a `Uint8Array`.
+- An event or a shared value is at most 128 bytes. Each player sends at most 80 events a second divided by the room's size, 10 at once; `setShared`, `lock` and `kick` count as events. Read this room's numbers from `room.limits` instead of writing them into the game.
 - Move other players smoothly from the previous value to the new one over one tick (`1000 / room.tick` ms) instead of jumping.
-- What a newcomer or the next host must know (score, stage, when the round ends) goes in `room.setShared(key, value)` (keys 0–15). When it changes, everyone, the writer included, gets `shared`. Events are not sent again to a player who comes back; on `resync`, redraw from `room.players`, `room.states` and `room.shared`.
-- Only the host runs the game (start, next round): check `room.host === room.me`. The host can change; on `host`, the new host carries on. When a round starts, `room.lock(true)` so nobody new comes in.
-- Nothing throws. `set`, `setShared` and `send` answer at once with `{ sent: true }` or `{ sent: false, reason }`. The `forkomos.rooms` functions, `room.lock` and `room.kick` return a Promise of `{ ok: true, ... }` or `{ ok: false, reason }`. Keep the game running either way. On `close`, tell the player why and go back to the title.
+- What a newcomer or the next host must know (score, stage, the tick number when the round ends) goes in `room.setShared(key, value)` (keys 0–255). Don't store a time of day: players' clocks differ. When a value changes, everyone, the writer included, gets `shared`. When a player joins or comes back, `room.shared` already holds every key in use, and no `shared` notice comes for those keys. Events are not sent again to a player who comes back; on `resync`, redraw from `room.players`, `room.states` and `room.shared`.
+- Only the host runs the game (start, next round): check `room.host === room.me`. The host can change; on `host`, the new host carries on. When several players change the same board, only the host writes it with `setShared` and the others `send` their change; two writes at once would lose one.
+- Leave the room unlocked if newcomers can join a round or wait in it for the next one. `room.lock(true)` is for a room that takes nobody new: it is not matched or listed, and a player who reloads the page cannot get back in.
+- If every browser computes the same round from one shared random seed (AI players, trails), or the game needs the current tick number, pass `ticks: true` to `create`, `match` and `join(code, { ticks: true })`. `room.on("tick", (n) => …)` then comes on every tick, and everyone has the same input at the same tick, so step the round there. `n` goes back to 0 after 65535: with rounds shorter than 32768 ticks, a round is over once `((n - end) & 65535) < 32768`. First read "Keep every player in step" in the same docs for the three rules and an example.
+- Nothing throws. `set`, `setShared` and `send` answer at once with `{ sent: true }` or `{ sent: false, reason }`. `create`, `match`, `join`, `list`, `room.lock` and `room.kick` return a Promise of `{ ok: true, ... }` or `{ ok: false, reason }`. Keep the game running either way. On `close`, tell the player why and go back to the title.
 - A room closes after 120 seconds in which nobody sends anything (`close` with `idle`). A `set` with an unchanged value is not sending. On quiet screens (lobby, waiting for others, a long turn) send a small event with `room.send` every 30 seconds.
-- A player who drops keeps their seat for 120 seconds.
+- A player who drops keeps their seat for 120 seconds. Reloading the page is leaving: the seat and its states are gone at once. Keep what a player needs to go on in `room.shared` and recognize them by `login`.
 - When the site is updated, running rooms may close (`close` with `restart`). Say so and offer a new room.
 - Draw names and logins as text (`textContent`, text on a canvas), never through `innerHTML`.
 - Values from other players are not checked and can be forged. Do not attach ranks or rewards to them.
-- In a test on the owner's computer, tabs of the same browser become one room. Open two tabs.
+- In a test on the owner's computer, tabs of the same browser become one room. Open two windows side by side, one after the other: the browser slows down a tab you cannot see.
 
 ### Screen and input
 
@@ -167,7 +171,8 @@ The platform's docs for creators: [Project setup](http://heeon-macbookair.tail19
   | Any | Nothing is turned. The game gets whatever shape the phone has | The layout adapts to upright and sideways windows |
   | Portrait | Fullscreen play is held upright | The game is designed for a tall window |
   | Landscape | Fullscreen play is held sideways | The game is designed for a wide window |
-- A game that reads the tilt sensors (`deviceorientation`, `devicemotion`) should choose Any: the sensor axes are not turned with the picture.
+- A game that reads the tilt sensors (`deviceorientation`, `devicemotion`) should choose Any and correct the axes with `screen.orientation.angle`: they are not turned with the picture. Call `DeviceOrientationEvent.requestPermission()`, where it exists, directly in a tap handler such as a Start button. Keep controls without tilt for when the player refuses or no event with non-null values arrives (most computers, Firefox).
+- A gamepad shows up in `navigator.getGamepads()` only after the player presses a button on it. Keep the game playable without one.
 
 ### Limits
 
@@ -177,7 +182,7 @@ These were the defaults when this template was written. The platform's docs ([Pr
 |---|---|
 | Served folder, per version | 100 MB and 500 files |
 | A single file | Under 100 MB. Git LFS is not supported |
-| Repository download | 200 MB compressed, 500 MB extracted. Keep large source assets out of the branch you deploy |
+| Repository download | 200 MB compressed, 500 MB extracted. Keep large source assets out of the branch that is deployed |
 | Storage per creator | 1024 MB across all playable versions |
 | Playable versions | Only the latest. Older ones are archived |
 
@@ -206,9 +211,9 @@ Text fields on the game's page:
 
 When you finish a piece of work, offer the owner a description and a "what changed" line that fit these limits, and version notes when one line is not enough. Before the game is registered, offer a title too.
 
-If the owner has connected the Forkomos tools to you, put up a new game with `check_repo`: send `serveDir` (`/game`, or the build output), `title`, `description` and `firstDeploy`. The link it gives opens the register page, and after it the first deploy page, with them filled in: the owner checks them and presses the buttons. `suggestions` in the result say what could be better: `check_repo` looks at the title, the description and the recipe, and `deploy` at the recipe you send, or at the one the game has if you send none. They don't stop the link or a deploy you call, but the first deploy needs a recipe. Go through them once, fix what applies, and tell the owner what you left as it is. If a suggestion is about the recipe, show the owner a corrected one and wait for their answer before you save it as `RECIPE.md`.
+If the owner has connected the Forkomos tools to you, put up a new game with `check_repo`: send `serveDir` (`/game`, or the build output), `title`, `description` and `firstDeploy`. The link it gives opens the register page, and after it the first deploy page, with them filled in: the owner checks them and presses the buttons. `suggestions` in the result say what could be better in the title, the description and the recipe. They don't stop the link, but the first deploy needs a recipe. Go through them once, fix what applies, and tell the owner what you left as it is. If a suggestion is about the recipe, show the owner a corrected one and wait for their answer before you save it as `RECIPE.md`.
 
-To put up a new version, check the recipe (step 5 of "How to work here"), push, and call `prepare_deploy` if the owner has connected the Forkomos tools to you. Send the "what changed" line as `summary` and the version notes as `notes`, every time. It deploys nothing: give the owner the link, and they check the page and press Deploy. The page fills in the recipe from `RECIPE.md` when the file has changed. Call `deploy` only when the owner asks you to deploy right away without the page. It takes the same values, and `recipe` only when `RECIPE.md` has changed: left out, the game keeps its recipe. To change the recipe without a new version, use `update_game`; there is no `update_recipe` tool.
+To put up a new version, check the recipe (step 5 of "How to work here"), push, and call `prepare_deploy` if the owner has connected the Forkomos tools to you. Send the "what changed" line as `summary` and the version notes as `notes`, every time. It deploys nothing: give the owner the link, and they check the page and press Deploy. The page fills in the recipe from `RECIPE.md` when the file has changed. To change the recipe without a new version, use `update_game`; there is no `update_recipe` tool.
 
 Tags, chosen by the owner on the deploy page:
 
@@ -221,7 +226,7 @@ Tags, chosen by the owner on the deploy page:
 
 ## License
 
-The template's `LICENSE` is GPL-3.0, which the platform accepts: it can stay, and anyone who publishes a changed copy of the game (a fork) must share its source under GPL-3.0 too. The Forkomos scripts are not under GPL-3.0, so the README's "License" section has an additional permission for them. Keep it while the license is GPL-2.0, GPL-3.0, AGPL-3.0 or LGPL-2.1. Only the copyright holders can give this permission: before you add someone else's code under one of these licenses, tell the owner that its author has to give it too. If the owner wants another license, it must be one of these: MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, BSL-1.0, CC0-1.0, EPL-2.0, GPL-2.0, GPL-3.0, AGPL-3.0, LGPL-2.1, MPL-2.0, Unlicense, CC-BY-4.0, CC-BY-SA-4.0. The [Licenses page](http://heeon-macbookair.tail19d071.ts.net:3100/docs/licenses) of the platform's docs has the current list. The owner must have the right to publish every asset under that license, so do not add art, sound or fonts whose license you cannot name. Images, audio and 3D models made with another AI tool (an image, voice, music or 3D generator) follow that tool's terms, which often depend on the owner's plan: before adding one, ask the owner to confirm the terms allow publishing and redistribution, including commercial use, and put any credit the tool requires in the README.
+The template's `LICENSE` is GPL-3.0, which the platform accepts: it can stay, and anyone who publishes a changed copy of the game (a fork) must share its source under GPL-3.0 too. The Forkomos scripts are not under GPL-3.0, so the README's "License" section has an additional permission for them. Keep it while the license is GPL-2.0, GPL-3.0, AGPL-3.0 or LGPL-2.1. Only the copyright holders can give this permission: before you add someone else's code under one of these licenses, tell the owner that its author has to give it too. If the owner wants another license, it must be one of these: MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, BSL-1.0, CC0-1.0, EPL-2.0, GPL-2.0, GPL-3.0, AGPL-3.0, LGPL-2.1, MPL-2.0, Unlicense, CC-BY-4.0, CC-BY-SA-4.0. The [Licenses page](http://heeon-macbookair.tail19d071.ts.net:3100/docs/licenses) of the platform's docs has the current list. The owner must have the right to publish every asset under that license or under the asset's own license. An asset someone else made can keep its own license if that license allows copying, sharing and changes, including commercial use (for example OFL, CC0 or CC BY). Do not add assets that are non-commercial, that forbid changes, whose terms forbid sharing the files, or whose license you cannot name. Put the full license text, copyright line included, next to the asset in a folder inside the served folder (for example `game/fonts/OFL.txt`). If the asset came without a license file, do not make up a copyright line: put a short text file there instead that says what it is, who made it, where it came from, what was changed and which license it has, with a link to the license. Either way, list the asset in the README with its maker, source and license. Never put a second license file at the top of the repository: the deploy is then refused, even though `check_repo` passes. Images, audio and 3D models made with another AI tool (an image, voice, music or 3D generator) follow that tool's terms, which often depend on the owner's plan: before adding one, ask the owner to confirm the terms allow publishing and redistribution, including commercial use, and put any credit the tool requires in the README.
 
 ## Recipe
 
@@ -253,10 +258,10 @@ The template's `LICENSE` is GPL-3.0, which the platform accepts: it can stay, an
 ## Before publishing
 
 - [ ] `game/index.html` runs by itself, with relative paths only.
-- [ ] `game/` holds only files the game loads, within the limits.
+- [ ] `game/` holds only files the game loads and the license texts of its assets, within the limits.
 - [ ] The play screen adapts to the window: checked upright, sideways, small and wide, with no empty bars, no overflow and no restart on resize. If it is Mobile friendly, it plays by touch.
 - [ ] `media/` has a cover image (and a preview video if wanted) in the formats above.
 - [ ] The title is the name of the game, and the description says what the player does.
 - [ ] `RECIPE.md` follows the format in "Recipe" and matches the game as it is now, in English when possible, with no empty headings and no secrets.
-- [ ] `LICENSE` is on the list in "License", and the owner has the rights to every asset.
+- [ ] `LICENSE` is on the list in "License" and is the only license file at the top of the repository. The owner has the rights to every asset, and each asset with its own license has its license text, or the short text file, next to it.
 - [ ] `README.md` describes this game, not the template.
