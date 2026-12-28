@@ -142,7 +142,7 @@ The platform's docs for creators: [Project setup](http://heeon-macbookair.tail19
 
 ### Screen and input
 
-- The player has no fixed size. On the game's page it is 4:3, or 16:9 on a phone held sideways. In fullscreen it can have any shape. Make the game fill its window and follow `resize`. Size everything from the window (`innerWidth` and `innerHeight`, or 100% of the page), not from `screen`, and make it work from a phone held upright to a wide desktop window.
+- The player has no fixed size. On the game's page it is 4:3 at its narrowest, usually wider on a computer (often close to 2:1), and 16:9 on a phone held sideways. In fullscreen it can have any shape. Make the game fill its window and follow `resize`. Size everything from the window (`innerWidth` and `innerHeight`, or 100% of the page), not from `screen`, and make it work from a phone held upright to a wide desktop window.
 - The platform plays the game in fullscreen on both desktop and mobile. Pressing play opens fullscreen, and the player keeps a button to leave it and come back; after leaving, play continues inside the frame on the page.
   - Design for the whole screen first: a desktop monitor (16:9, 16:10 or wider) and a phone screen (tall and narrow upright, long and low on its side). The frame on the page is the smaller case.
   - Entering and leaving fullscreen is a `resize` like any other. Do not pause, restart or reload because of it.
@@ -159,7 +159,7 @@ The platform's docs for creators: [Project setup](http://heeon-macbookair.tail19
   - While playing, touches on the game do not scroll or zoom the page.
 
   Otherwise it is PC only.
-- A Mobile friendly game picks a screen orientation when it is deployed. On a phone, fullscreen play turns to it. On iPhones the platform draws the game turned instead, so the game gets a window of that shape even while the phone is held the other way (landscape-sized while it is upright for Landscape, portrait-sized while it is sideways for Portrait). Make it play well in that shape, and keep it working in other shapes: outside fullscreen the window is 4:3, or 16:9 on a phone held sideways, and in fullscreen on a computer or an iPad it can have any shape.
+- A Mobile friendly game picks a screen orientation when it is deployed. On a phone, fullscreen play turns to it. On iPhones the platform draws the game turned instead, so the game gets a window of that shape even while the phone is held the other way (landscape-sized while it is upright for Landscape, portrait-sized while it is sideways for Portrait). Make it play well in that shape, and keep it working in other shapes: outside fullscreen the window is 4:3 at its narrowest, usually wider on a computer (often close to 2:1), and 16:9 on a phone held sideways. In fullscreen on a computer or an iPad it can have any shape.
 
   | Orientation | What happens on a phone | Choose it when |
   |---|---|---|
@@ -199,15 +199,15 @@ Text fields on the game's page:
 |---|---|---|
 | Title | 100 characters | The name of the game. Don't leave the name of the repository as it is: that is what the register page starts with. The owner can change it there and later on the game's page |
 | Description | 500 characters, plain text. Lists show only the first lines | Start with one or two sentences on what the player does and what makes it fun. The register page starts with the repository's **About** text on GitHub. The owner can change it there and later on the game's page |
-| What changed (per version) | One line, 200 characters | The owner types it on the deploy page; the first line of the latest commit message is offered. Say what a player notices |
-| Version notes (per version) | 1,000 characters, Markdown. Optional | The owner types them on the deploy page when one line is not enough: new features, controls and fixes in this version. Shown in the version history. Not saved if the deploy fails |
+| What changed (per version) | One line, 200 characters | You send it with `prepare_deploy` or `check_repo`, or the owner types it on the deploy page, where the first line of the latest commit message is offered. Say what a player notices |
+| Version notes (per version) | 1,000 characters, Markdown. Optional | You send them with every version, or the owner types them on the deploy page: new features, controls and fixes in this version. Shown in the version history. Not saved if the deploy fails |
 | Recipe | 10,000 characters, Markdown | `RECIPE.md` |
 
 When you finish a piece of work, offer the owner a description and a "what changed" line that fit these limits, and version notes when one line is not enough. Before the game is registered, offer a title too.
 
 If the owner has connected the Forkomos tools to you, put up a new game with `check_repo`: send `serveDir` (`/game`, or the build output), `title`, `description` and `firstDeploy`. The link it gives opens the register page, and after it the first deploy page, with them filled in: the owner checks them and presses the buttons. `suggestions` in the result say what could be better: `check_repo` looks at the title, the description and the recipe, and `deploy` at the recipe you send, or at the one the game has if you send none. They don't stop the link or a deploy you call, but the first deploy needs a recipe. Go through them once, fix what applies, and tell the owner what you left as it is. If a suggestion is about the recipe, show the owner a corrected one and wait for their answer before you save it as `RECIPE.md`.
 
-Before you call `deploy`, check the recipe (step 5 of "How to work here"). If the owner has connected the Forkomos tools to you, `deploy` takes the "what changed" line as `summary` and the version notes as `notes`. Send `recipe` only when `RECIPE.md` has changed: left out, the game keeps its recipe. To change the recipe without a new version, use `update_game`; there is no `update_recipe` tool.
+To put up a new version, check the recipe (step 5 of "How to work here"), push, and call `prepare_deploy` if the owner has connected the Forkomos tools to you. Send the "what changed" line as `summary` and the version notes as `notes`, every time. It deploys nothing: give the owner the link, and they check the page and press Deploy. The page fills in the recipe from `RECIPE.md` when the file has changed. Call `deploy` only when the owner asks you to deploy right away without the page. It takes the same values, and `recipe` only when `RECIPE.md` has changed: left out, the game keeps its recipe. To change the recipe without a new version, use `update_game`; there is no `update_recipe` tool.
 
 Tags, chosen by the owner on the deploy page:
 
