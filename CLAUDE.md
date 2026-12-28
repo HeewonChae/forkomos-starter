@@ -46,6 +46,7 @@ The platform's docs for creators: [Project setup](http://heeon-macbookair.tail19
 - `localStorage` and IndexedDB work, but browsers may clear them (iPhone Safari clears a game's storage when Safari is closed). To keep players' progress, use the save script (see "Saving progress" below).
 - Keyboard input reaches the game only after the player has clicked or tapped inside it. Esc leaves fullscreen, so never make Esc the only way to do something.
 - Start sound only after the player's first tap, click or key press. Browsers block sound before that.
+- On an iPhone the game runs at about 30 frames per second until the player taps inside it, on every page load. The site's play button is outside the game and doesn't count. Start play from a `<button>` in the game. Move things by elapsed time, not per frame, so the speed stays the same.
 - No threads: no `SharedArrayBuffer`, no multi-threaded engine exports. Export engines in single-threaded mode.
 - Calls to outside servers are not blocked. The repository is public, so never put secret keys in the code. Use only keys that are meant to be public in a browser.
 
